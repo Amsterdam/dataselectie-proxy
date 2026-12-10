@@ -17,7 +17,7 @@ Run docker compose:
 docker compose up
 ```
 
-Navigate to `localhost:8000`.
+Navigate to `localhost:8040`.
 
 The base configuration uses default build networking and is also used by CI.
 To opt into host networking during local development builds, for local development authentication,
@@ -66,13 +66,16 @@ Typing diagnostics are warnings and do not block checks.
 
 ## Example Requests
 
+These examples use Compose. For the local Python server, use port `8000`
+instead of `8040`.
+
 Search BAG for a specific postcode:
 
-    curl http://localhost:8000/dataselectie/v2/bag/search?postcode=1012AB
+    curl http://localhost:8040/dataselectie/v2/bag/search?postcode=1012AB
 
 Order results by housenumber:
 
-    curl http://localhost:8000/dataselectie/v2/bag/search?postcode=1012AB&sort=huisnummer
+    curl http://localhost:8040/dataselectie/v2/bag/search?postcode=1012AB&sort=huisnummer
 
 ## Available Parameters
 
@@ -90,8 +93,8 @@ defined on an index level.
 To provide functionality for an address search an extra endpoint is added. This allows a search on parts of a
 postcode or 'openbareruimteNaam'
 
-    curl http://localhost:8000/dataselectie/v2/bag/search/adres?q=1012
-    curl http://localhost:8000/dataselectie/v2/bag/search/adres?q=oude
+    curl http://localhost:8040/dataselectie/v2/bag/search/adres?q=1012
+    curl http://localhost:8040/dataselectie/v2/bag/search/adres?q=oude
 
 
 ## Environment Settings
