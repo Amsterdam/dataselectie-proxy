@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 
-RUN uv sync --frozen --no-install-project --all-groups
+RUN uv sync --frozen --no-install-project --all-groups --no-group orjson
 
 COPY /src /app/src
 
