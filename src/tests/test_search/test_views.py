@@ -147,6 +147,19 @@ class TestProxyView:
         assert "@odata.context" in response.json()
         assert response.json()["@odata.context"] == "http://testserver/dataselectie/v2/bag/search"
 
+    def test_json_error_response_returns_bad_gateway(self, api_client, requests_mock):
+        requests_mock.post(
+            "/benkagg-adresseerbareobjecten/docs/search?api-version=2025-08-01-preview",
+            status_code=400,
+            json={"error": "Search failed"},
+            headers={"content-type": "application/problem+json"},
+        )
+
+        url = reverse("dataselectie-search", kwargs={"dataset_name": "bag"})
+        response = api_client.get(url)
+
+        assert response.status_code == 502
+
     def test_search_address(self, api_client, requests_mock):
         """Prove boolean filters are parsed correctly"""
         requests_mock.post(
